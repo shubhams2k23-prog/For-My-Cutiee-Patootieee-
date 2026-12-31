@@ -55,6 +55,32 @@ footer{text-align:center;color:#b99eaf;font: .75rem Arial,sans-serif;letter-spac
 @keyframes fall{to{transform:translateY(110vh) rotate(700deg);opacity:0}}
 .small{font: .78rem Arial,sans-serif;color:#cdb6c8}
 a{color:#ffd1e5}
+
+/* LOVE BOMBING additions */
+.bomb-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:14px;margin-top:28px}
+.bomb-tile{min-height:135px;border:1px solid #ffc5df55;border-radius:20px;background:linear-gradient(145deg,#ffb7d51c,#c9b2ff12);color:#ffe6f1;padding:18px;cursor:pointer;transition:.25s}
+.bomb-tile:hover{transform:translateY(-5px);background:#ffb7d52b}
+.bomb-tile strong{display:block;font-size:1.1rem;margin-bottom:8px}
+.bomb-tile span{font: .78rem Arial,sans-serif;color:#e8c9dc}
+.reveal-note{min-height:48px;margin:18px auto 0;text-align:center;color:#ffd2e6;font-size:1.05rem}
+.gifts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:15px;margin-top:28px}
+.gift{border:1px solid #ffc5df55;background:#ffffff0b;border-radius:22px;padding:20px 12px;color:#fff0f7;cursor:pointer;min-height:145px;transition:.25s}
+.gift:hover{transform:translateY(-4px) rotate(-1deg)}
+.gift .emoji{display:block;font-size:2.8rem;margin-bottom:10px}
+.gift small{color:#e9c8dc}
+.galaxy{position:relative;min-height:260px;border-radius:24px;overflow:hidden;background:radial-gradient(ellipse at center,#493064 0,#1b1028 70%);border:1px solid #c9b2ff44;margin-top:25px}
+.star{position:absolute;border:0;background:transparent;color:#fff1b8;font-size:clamp(1.2rem,4vw,2rem);cursor:pointer;text-shadow:0 0 14px #ffe9a8;animation:twinkle 2.5s infinite}
+.star:nth-child(2n){animation-delay:.8s}.star:nth-child(3n){animation-delay:1.4s}
+.meter-wrap{margin:28px auto 0;max-width:560px;text-align:center}
+.meter-track{height:17px;border-radius:30px;background:#ffffff18;overflow:hidden;border:1px solid #ffc5df44;margin:15px 0}
+.meter-fill{height:100%;width:100%;background:linear-gradient(90deg,#ff78ad,#d9b8ff,#ffe0ef);background-size:200% 100%;animation:shimmer 3s linear infinite;border-radius:30px}
+@keyframes shimmer{to{background-position:200% 0}}
+.type-box{background:#fff0f6;color:#633451;border-radius:20px;padding:24px;min-height:180px;margin-top:25px;text-align:left;line-height:1.8}
+.type-box p{color:#633451;margin:0}
+.hidden-compliment{display:inline-block;border:1px dashed #ffb7d599;border-radius:999px;padding:9px 14px;margin:7px;background:#ffffff0a;color:#ffd6e8;cursor:pointer}
+.burst{position:fixed;z-index:30;pointer-events:none;animation:burstOut .85s ease-out forwards;font-size:22px}
+@keyframes burstOut{0%{transform:translate(0,0) scale(.5);opacity:1}100%{transform:translate(var(--x),var(--y)) scale(1.35);opacity:0}}
+
 </style>
 </head>
 <body>
@@ -122,12 +148,98 @@ a{color:#ffd1e5}
  </div>
 </section>
 
+
+<section>
+ <div class="wrap card">
+  <div class="kicker">open whenever you need a little love</div>
+  <h2>tiny letters for my Mocha 💌</h2>
+  <p class="center">Pick a letter. Each one has a little reminder tucked inside.</p>
+  <div class="bomb-grid">
+   <button class="bomb-tile" onclick="revealBomb(this,'You make ordinary days feel like they have their own little sparkle. Never underestimate that. ♡')"><strong>💌 Dear sunshine</strong><span>tap to open</span></button>
+   <button class="bomb-tile" onclick="revealBomb(this,'You never have to earn your place in my life by being entertaining, cheerful or perfect. You are already important. ♡')"><strong>🪽 A reminder</strong><span>tap to open</span></button>
+   <button class="bomb-tile" onclick="revealBomb(this,'If today is a little messy, that is okay. I am still rooting for you, on the loud days and the quiet ones. 💗')"><strong>🌷 For a hard day</strong><span>tap to open</span></button>
+   <button class="bomb-tile" onclick="revealBomb(this,'Breaking news: Mocha is still ridiculously precious. Experts (me) confirm this is a permanent condition. 😭')"><strong>⭐ Important news</strong><span>tap to open</span></button>
+  </div>
+  <p class="reveal-note" id="bomb-note" aria-live="polite">Your little message will appear here ♡</p>
+ </div>
+</section>
+
+<section>
+ <div class="wrap">
+  <div class="kicker">a few gifts, just because</div>
+  <h2>pick a present 🎁</h2>
+  <p class="center">No occasion needed. You deserve the cute things.</p>
+  <div class="gifts">
+   <button class="gift" onclick="openGift(this,'🌸 A pocket-sized garden: may your year bloom in the loveliest, most unexpected ways.')"><span class="emoji">🎁</span>Gift no. 1<small> · wrapped with love</small></button>
+   <button class="gift" onclick="openGift(this,'🧸 One unlimited comfort pass. Use it whenever you need a reminder that someone is cheering for you.')"><span class="emoji">🎀</span>Gift no. 2<small> · handle gently</small></button>
+   <button class="gift" onclick="openGift(this,'✨ A jar of tiny wishes: good news, peaceful mornings, belly laughs and beautiful surprises. All yours.')"><span class="emoji">💝</span>Gift no. 3<small> · extra sparkly</small></button>
+  </div>
+  <p class="reveal-note" id="gift-note" aria-live="polite">Choose a gift to unwrap it ♡</p>
+ </div>
+</section>
+
+<section>
+ <div class="wrap card">
+  <div class="kicker">somewhere in every universe</div>
+  <h2>a little galaxy for you ⭐</h2>
+  <p class="center">Tap the stars. They each have something to tell you.</p>
+  <div class="galaxy" id="galaxy">
+   <button class="star" style="left:12%;top:18%" onclick="starMessage(0)">✦</button>
+   <button class="star" style="left:31%;top:62%" onclick="starMessage(1)">✧</button>
+   <button class="star" style="left:49%;top:23%" onclick="starMessage(2)">✦</button>
+   <button class="star" style="left:69%;top:54%" onclick="starMessage(3)">✧</button>
+   <button class="star" style="left:84%;top:17%" onclick="starMessage(4)">✦</button>
+   <button class="star" style="left:78%;top:78%" onclick="starMessage(5)">✧</button>
+   <button class="star" style="left:18%;top:82%" onclick="starMessage(6)">✦</button>
+   <button class="star" style="left:54%;top:77%" onclick="starMessage(7)">✧</button>
+  </div>
+  <p class="reveal-note" id="star-note" aria-live="polite">The universe has a few things to say about you ♡</p>
+ </div>
+</section>
+
+<section>
+ <div class="wrap">
+  <div class="kicker">the maths is very simple</div>
+  <h2>Mocha love meter 💞</h2>
+  <div class="meter-wrap">
+   <div class="meter-track"><div class="meter-fill"></div></div>
+   <h2 style="font-size:clamp(2rem,8vw,4rem);margin:8px 0">∞ / ∞</h2>
+   <p>Loading more love... still loading... yep, it is infinite.</p>
+   <p class="small">The meter has officially run out of numbers. ♡</p>
+  </div>
+ </div>
+</section>
+
+<section>
+ <div class="wrap card">
+  <div class="kicker">one more thing i want you to hear</div>
+  <h2>a letter, slowly ♡</h2>
+  <p class="center">A few words at a time, because you deserve to read every one.</p>
+  <div class="type-box"><p id="typed-letter" aria-live="polite">Press the button when you're ready, Mocha. ♡</p></div>
+  <p class="center"><button class="pill" onclick="startTyping()">read your letter ✨</button></p>
+ </div>
+</section>
+
+<section>
+ <div class="wrap center">
+  <div class="kicker">psst... little secrets</div>
+  <h2>compliments hiding in plain sight</h2>
+  <p>Tap every little label. There might be a surprise waiting.</p>
+  <button class="hidden-compliment" onclick="compliment(this,'Your presence makes things feel lighter. ♡')">not suspicious at all</button>
+  <button class="hidden-compliment" onclick="compliment(this,'You are somebody worth celebrating on completely ordinary days.')">just a tiny button</button>
+  <button class="hidden-compliment" onclick="compliment(this,'Your laugh deserves its own constellation. ✨')">nothing to see here</button>
+  <button class="hidden-compliment" onclick="compliment(this,'You are appreciated in ways a webpage could never fully fit.')">tap me maybe?</button>
+  <p class="reveal-note" id="compliment-note" aria-live="polite"></p>
+ </div>
+</section>
+
 <section class="final">
  <div class="wrap">
   <div class="kicker">one last thing, my girl</div>
   <h2>New year. Same favourite person.</h2>
   <p class="lead">If my life had a GitHub, you'd be my favourite repository — permanently starred, never archived, and always worth coming back to. ♡</p>
-  <div class="signature">I love you, Mocha.</div>
+  <div class="signature">My favourite person in every universe. ♡</div>
+  <p class="center">I love you, Mocha.</p>
   <button class="pill" onclick="celebrate()">one more little surprise ✨</button>
   <p class="small" id="surprise" aria-live="polite"></p>
  </div>
@@ -163,6 +275,54 @@ function celebrate(){
   document.body.appendChild(e);setTimeout(()=>e.remove(),5200);
  }
 }
+
+function burstAt(x,y){
+ const icons=['💗','♡','✨','🌸','🦋','✦'];
+ for(let i=0;i<9;i++){
+  const e=document.createElement('span');e.className='burst';
+  e.textContent=icons[Math.floor(Math.random()*icons.length)];
+  e.style.left=x+'px';e.style.top=y+'px';
+  e.style.setProperty('--x',((Math.random()-.5)*150)+'px');
+  e.style.setProperty('--y',((Math.random()-.5)*150)+'px');
+  document.body.appendChild(e);setTimeout(()=>e.remove(),900);
+ }
+}
+document.addEventListener('click',function(ev){
+ if(ev.target.closest('button')) burstAt(ev.clientX,ev.clientY);
+});
+function revealBomb(button,message){
+ document.getElementById('bomb-note').textContent=message;
+ button.querySelector('span').textContent='opened with love ♡';
+}
+function openGift(button,message){
+ document.getElementById('gift-note').textContent=message;
+ button.querySelector('.emoji').textContent='💗';
+ button.querySelector('small').textContent=' · yours forever';
+}
+const starMessages=[
+ 'You make this universe a little brighter just by being in it. ✨',
+ 'You deserve the kind of happiness that feels like coming home. ♡',
+ 'Some stars shine far away. You somehow shine right here.',
+ 'Never forget how wonderfully, unmistakably you you are.',
+ 'If I could name a constellation, I would name it Mocha. 🌌',
+ 'You are allowed to take up space, dream big and be celebrated.',
+ 'A little reminder: you are so, so appreciated. 💗',
+ 'My favourite person in every universe. That is the message. ♡'
+];
+function starMessage(i){document.getElementById('star-note').textContent=starMessages[i];}
+function compliment(button,message){
+ document.getElementById('compliment-note').textContent=message;
+ button.textContent='secret unlocked ♡';
+}
+let typingTimer=null;
+function startTyping(){
+ const el=document.getElementById('typed-letter');
+ const message="My Mocha, I hope you never forget how loved and appreciated you are. You bring so much sweetness into the little corners of life, and I hope this year gives some of that sweetness right back to you. I am cheering for every version of you: the excited one, the sleepy one, the chaotic one, and the one still figuring things out. Keep your lovely heart. Keep your silly laugh. Keep being you. You are a very special part of my world. My favourite person in every universe. ♡";
+ if(typingTimer) clearInterval(typingTimer);
+ let i=0;el.textContent='';
+ typingTimer=setInterval(()=>{el.textContent+=message.charAt(i);i++;if(i>=message.length)clearInterval(typingTimer);},32);
+}
+
 </script>
 </body>
 </html>
