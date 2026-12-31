@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#241329">
+<title>For Mocha ♡</title>
+<style>
+:root{--pink:#ffb7d5;--rose:#ff78ad;--cream:#fff4fa;--ink:#241329;--lav:#c9b2ff}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(circle at 15% 10%,#633451 0,transparent 30%),radial-gradient(circle at 90% 40%,#493267 0,transparent 32%),#1c1024;color:var(--cream);font-family:Georgia,'Times New Roman',serif;overflow-x:hidden}
+#love-rain{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:8}
+.rain-drop{position:absolute;top:-12vh;opacity:0;animation:loveFall linear infinite;filter:drop-shadow(0 0 7px #ff9acb55);will-change:transform}
+@keyframes loveFall{0%{transform:translate3d(0,-8vh,0) rotate(-18deg);opacity:0}8%{opacity:.72}85%{opacity:.65}100%{transform:translate3d(var(--drift),115vh,0) rotate(330deg);opacity:0}}
+@media(prefers-reduced-motion:reduce){.rain-drop{animation:none;display:none}}
+button{font:inherit}
+.wrap{width:min(900px,92%);margin:auto}
+.hero{min-height:100svh;display:grid;place-items:center;text-align:center;padding:48px 18px;position:relative;isolation:isolate}
+.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent,#1c1024);z-index:-1}
+.eyebrow{letter-spacing:.28em;text-transform:uppercase;color:var(--pink);font:600 .72rem Arial,sans-serif}
+h1{font-size:clamp(3.2rem,12vw,7rem);line-height:.95;margin:20px 0;color:#ffe0ef;text-shadow:0 0 35px #ff78ad66}
+h1 span{display:block;font-size:.38em;letter-spacing:.08em;margin-top:20px;color:var(--pink)}
+.lead{max-width:540px;margin:22px auto;color:#f3dce9;font-size:clamp(1rem,3vw,1.25rem);line-height:1.7}
+.pill{border:1px solid #ffb7d588;background:#ffb7d51a;color:#ffe6f1;padding:14px 22px;border-radius:999px;cursor:pointer;transition:.25s}
+.pill:hover{background:#ffb7d533;transform:translateY(-2px)}
+.scroll{position:absolute;bottom:25px;color:#d7bdd0;font: .7rem Arial,sans-serif;letter-spacing:.2em}
+.spark{position:absolute;color:#ffd7e8;opacity:.75;animation:twinkle 3s infinite ease-in-out}
+@keyframes twinkle{50%{opacity:.2;transform:scale(.7)}}
+section{padding:78px 0}
+.card{background:linear-gradient(145deg,#ffffff12,#ffffff06);border:1px solid #ffcae42b;border-radius:28px;padding:clamp(24px,5vw,48px);box-shadow:0 20px 80px #0002;backdrop-filter:blur(8px)}
+.kicker{text-align:center;color:var(--pink);font:600 .7rem Arial,sans-serif;letter-spacing:.25em;text-transform:uppercase}
+h2{text-align:center;font-size:clamp(2rem,7vw,3.5rem);color:#ffe0ef;font-weight:normal;margin:12px 0 22px}
+p{line-height:1.85;color:#f2dce9;font-size:1.05rem}
+.center{text-align:center}
+.envelope{width:min(330px,90%);margin:30px auto 10px;display:block;border:0;background:transparent;cursor:pointer;position:relative}
+.env-body{height:190px;background:linear-gradient(145deg,#ffb7d5,#d879aa);border-radius:12px;position:relative;box-shadow:0 15px 40px #0003;overflow:hidden}
+.env-flap{position:absolute;inset:0;background:#f8c4dc;clip-path:polygon(0 0,100% 0,50% 62%);transition:transform .7s;transform-origin:top;z-index:2}
+.heart{position:absolute;left:50%;top:52%;transform:translate(-50%,-50%);font-size:3rem;z-index:3}
+.envelope.open .env-flap{transform:rotateX(180deg)}
+.letter{max-height:0;overflow:hidden;transition:max-height .8s ease;margin:0 auto;max-width:600px}
+.letter.show{max-height:900px}
+.letter-inner{background:#fff0f6;color:#633451;border-radius:20px;padding:28px;margin-top:18px}
+.letter-inner p{color:#633451}
+.reasons{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-top:30px}
+.reason{padding:22px;border:1px solid #ffc5df35;border-radius:20px;background:#ffffff0b;text-align:center}
+.reason b{display:block;color:#ffc5df;font-size:1.2rem;margin-bottom:9px}
+.reason span{color:#eed8e5;line-height:1.5;font-size:.95rem}
+.timeline{border-left:1px solid #ffb7d577;margin:30px auto 0;max-width:560px;padding-left:25px}
+.timeline p{margin:0 0 22px}
+.final{text-align:center;padding-bottom:100px}
+.signature{font-size:clamp(2rem,8vw,4rem);color:#ffc5df;margin:24px 0}
+footer{text-align:center;color:#b99eaf;font: .75rem Arial,sans-serif;letter-spacing:.1em;padding:25px}
+.confetti{position:fixed;top:-20px;pointer-events:none;z-index:10;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(700deg);opacity:0}}
+.small{font: .78rem Arial,sans-serif;color:#cdb6c8}
+a{color:#ffd1e5}
+</style>
+</head>
+<body>
+<div id="love-rain" aria-hidden="true"></div>
+<header class="hero">
+  <span class="spark" style="top:14%;left:12%;font-size:25px">✦</span>
+  <span class="spark" style="top:22%;right:13%;font-size:18px;animation-delay:1s">✧</span>
+  <span class="spark" style="bottom:22%;left:18%;font-size:20px;animation-delay:1.5s">♡</span>
+  <div class="wrap">
+    <div class="eyebrow">a tiny new year surprise</div>
+    <h1>MOCHA<span>my cutiee patootieee ♡</span></h1>
+    <p class="lead">A brand-new year, and somehow you're still one of my favourite parts of every version of life.</p>
+    <button class="pill" onclick="document.getElementById('letter-section').scrollIntoView({behavior:'smooth'})">open your little surprise ♡</button>
+  </div>
+  <div class="scroll">SCROLL A LITTLE ↓</div>
+</header>
+
+<main>
+<section id="letter-section">
+ <div class="wrap card">
+  <div class="kicker">a letter, just for you</div>
+  <h2>To my Mocha ♡</h2>
+  <p class="center">There's a little something I wanted you to start the year with.</p>
+  <button class="envelope" id="env" aria-label="Open the letter" onclick="openLetter()">
+   <div class="env-body"><div class="env-flap"></div><div class="heart">♡</div></div>
+   <div class="small" style="margin-top:12px">tap the envelope, pretty girl</div>
+  </button>
+  <div class="letter" id="letter">
+   <div class="letter-inner">
+    <p>HAPPYYYY NEW YEAR, MY MOCHAAAA!! 😭💗</p>
+    <p>I hope this year is ridiculously kind to you, my pretty girl. I hope you get all the happiness you've been hoping for, all the little wins you deserve, and a thousand reasons to smile. I hope every dream you're quietly holding onto gets a little closer this year.</p>
+    <p>I just want you to know how much you mean to me. You're my favourite person to yap with, my sweetest notification, my biggest soft spot and my forever cutiee patootieee. I love you more than I can properly put into words, and I'm so, so grateful you're in my life.</p>
+    <p>Here's to more random talks, unhinged laughter, silly moments, new memories and being our lovely little selves. Whatever this year brings, I hope it brings you peace, confidence, good surprises and the kind of happiness that stays.</p>
+    <p>Never forget that you're so loved, my girl. Keep being you, keep shining and please take the softest care of yourself.</p>
+    <p><strong>LOVE YOU SOOO MUCHHH, MY LOML. HAPPY NEW YEAR, MY MOCHAAA!! ♡</strong></p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section>
+ <div class="wrap">
+  <div class="kicker">little reminders</div>
+  <h2>Reasons you're my favourite</h2>
+  <div class="reasons">
+   <div class="reason"><b>♡ Your heart</b><span>The way you make the people around you feel special.</span></div>
+   <div class="reason"><b>✦ Your smile</b><span>One of my favourite things, and that's not even close.</span></div>
+   <div class="reason"><b>☁ Your yapping</b><span>Even the most random updates deserve my full attention.</span></div>
+   <div class="reason"><b>౨ৎ Just you</b><span>You don't have to do anything extra to be special to me.</span></div>
+  </div>
+ </div>
+</section>
+
+<section>
+ <div class="wrap card">
+  <div class="kicker">a tiny promise for the new year</div>
+  <h2>More memories, please.</h2>
+  <div class="timeline">
+   <p>♡ More random conversations that turn into hours.</p>
+   <p>♡ More laughing at things that aren't even that funny.</p>
+   <p>♡ More little updates, silly jokes and shared moments.</p>
+   <p>♡ More reminders that you matter and are appreciated.</p>
+  </div>
+  <p class="center">No big dramatic speech needed. I'm just really happy you're you, Mocha.</p>
+ </div>
+</section>
+
+<section class="final">
+ <div class="wrap">
+  <div class="kicker">one last thing, my girl</div>
+  <h2>New year. Same favourite person.</h2>
+  <p class="lead">If my life had a GitHub, you'd be my favourite repository — permanently starred, never archived, and always worth coming back to. ♡</p>
+  <div class="signature">I love you, Mocha.</div>
+  <button class="pill" onclick="celebrate()">one more little surprise ✨</button>
+  <p class="small" id="surprise" aria-live="polite"></p>
+ </div>
+</section>
+</main>
+<footer>MADE WITH A WHOLE LOT OF LOVE · FOR MOKSHITHA ♡</footer>
+<script>
+(function makeLoveRain(){
+ const layer=document.getElementById('love-rain');
+ const symbols=['♡','♥','💗','💖','💕','💞','💘','✨','🌸','🦋','✧','୨୧'];
+ for(let i=0;i<34;i++){
+  const drop=document.createElement('span');
+  drop.className='rain-drop';
+  drop.textContent=symbols[Math.floor(Math.random()*symbols.length)];
+  drop.style.left=(Math.random()*100)+'vw';
+  drop.style.fontSize=(12+Math.random()*19)+'px';
+  drop.style.animationDuration=(9+Math.random()*14)+'s';
+  drop.style.animationDelay=(-Math.random()*22)+'s';
+  drop.style.setProperty('--drift',((Math.random()-.5)*110)+'px');
+  layer.appendChild(drop);
+ }
+})();
+function openLetter(){
+ document.getElementById('env').classList.toggle('open');
+ document.getElementById('letter').classList.toggle('show');
+}
+function celebrate(){
+ const messages=["my pretty girl, you're so loved ♡","my cutiee patootieee, never forget how special you are ♡","my Mocha, here's to a beautiful year ahead ♡","my loml, sending you the biggest virtual bundle of love ♡"];
+ document.getElementById('surprise').textContent=messages[Math.floor(Math.random()*messages.length)];
+ for(let i=0;i<55;i++){
+  const e=document.createElement('i');e.className='confetti';e.textContent=['♡','✦','✧','♥'][Math.floor(Math.random()*4)];
+  e.style.left=Math.random()*100+'vw';e.style.animationDuration=(2+Math.random()*3)+'s';e.style.fontSize=(12+Math.random()*20)+'px';e.style.color=['#ffb7d5','#d7c3ff','#fff0f6'][Math.floor(Math.random()*3)];
+  document.body.appendChild(e);setTimeout(()=>e.remove(),5200);
+ }
+}
+</script>
+</body>
+</html>
